@@ -1,15 +1,20 @@
 {
-  "name": "gh-actions-status",
-  "displayName": "GitHub Actions Status",
-  "description": "Monitor GitHub Actions workflow status for the current branch directly in your editor",
+  "name": "github-ai-actions",
+  "displayName": "GitHub Actions with AI",
+  "description": "Monitor GitHub Actions workflow status for the current branch and send CI failures directly to AI chat for analysis",
   "version": "0.1.0",
   "publisher": "insanoid",
   "license": "MIT",
+  "icon": "resources/icons/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/insanoid/cursor-github-actions-status"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
   "categories": ["Other"],
-  "keywords": ["github", "actions", "ci", "workflow", "status"],
+  "keywords": ["github", "actions", "ci", "workflow", "status", "ai", "cursor"],
   "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",
   "extensionDependencies": ["vscode.git"],
