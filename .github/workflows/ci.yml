@@ -18,3 +18,10 @@ jobs:
       - run: npm ci
       - run: npm run build:prod
       - run: npm run lint
+      - name: Package VSIX
+        run: npx @vscode/vsce package
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-ai-actions-vsix
+          path: "*.vsix"

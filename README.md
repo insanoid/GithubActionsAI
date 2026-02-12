@@ -20,6 +20,22 @@ This extension puts your current branch's CI status front and center, lets you d
 - **Smart polling** -- polls every 30s while CI runs, every 2min when idle, pauses when the window is unfocused
 - **Branch-aware** -- automatically refreshes when you switch branches
 
+## Install
+
+**Latest release** (recommended):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/insanoid/cursor-github-actions-status/master/install.sh | bash
+```
+
+**Latest CI build** (bleeding edge, requires GitHub token):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/insanoid/cursor-github-actions-status/master/install.sh | GITHUB_TOKEN=ghp_xxx bash -s ci
+```
+
+Or manually: download the `.vsix` from [Releases](https://github.com/insanoid/cursor-github-actions-status/releases), then run `cursor --install-extension github-ai-actions-*.vsix`.
+
 ## Setup
 
 1. Open a project that has a GitHub remote
