@@ -57,7 +57,7 @@
       {
         "command": "ghActionsStatus.feedAllErrors",
         "title": "Feed All Errors to AI",
-        "icon": "$(sparkle)",
+        "icon": "$(zap)",
         "category": "GitHub Actions"
       }
     ],
