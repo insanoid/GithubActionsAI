@@ -1,0 +1,145 @@
+{
+  "name": "gh-actions-status",
+  "displayName": "GitHub Actions Status",
+  "description": "Monitor GitHub Actions workflow status for the current branch directly in your editor",
+  "version": "0.1.0",
+  "publisher": "insanoid",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["github", "actions", "ci", "workflow", "status"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "extensionDependencies": ["vscode.git"],
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "ghActionsWorkflows",
+          "name": "GitHub Actions",
+          "when": "ghActionsStatus.hasGitHubRemote"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ghActionsStatus.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "GitHub Actions"
+      },
+      {
+        "command": "ghActionsStatus.openInBrowser",
+        "title": "Open in Browser",
+        "icon": "$(link-external)",
+        "category": "GitHub Actions"
+      },
+      {
+        "command": "ghActionsStatus.viewLogs",
+        "title": "View Logs",
+        "icon": "$(output)",
+        "category": "GitHub Actions"
+      },
+      {
+        "command": "ghActionsStatus.rerunWorkflow",
+        "title": "Re-run Workflow",
+        "icon": "$(debug-restart)",
+        "category": "GitHub Actions"
+      },
+      {
+        "command": "ghActionsStatus.sendToChat",
+        "title": "Analyze with AI",
+        "icon": "$(comment-discussion)",
+        "category": "GitHub Actions"
+      },
+      {
+        "command": "ghActionsStatus.feedAllErrors",
+        "title": "Feed All Errors to AI",
+        "icon": "$(sparkle)",
+        "category": "GitHub Actions"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ghActionsStatus.feedAllErrors",
+          "when": "view == ghActionsWorkflows",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ghActionsStatus.refresh",
+          "when": "view == ghActionsWorkflows",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ghActionsStatus.openInBrowser",
+          "when": "view == ghActionsWorkflows && viewItem =~ /^(run|job)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "ghActionsStatus.viewLogs",
+          "when": "view == ghActionsWorkflows && viewItem =~ /^(job|step)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "ghActionsStatus.sendToChat",
+          "when": "view == ghActionsWorkflows && viewItem =~ /^(job|step)$/",
+          "group": "inline@3"
+        },
+        {
+          "command": "ghActionsStatus.rerunWorkflow",
+          "when": "view == ghActionsWorkflows && viewItem == run",
+          "group": "context@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GitHub Actions Status",
+      "properties": {
+        "ghActionsStatus.pollingInterval": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "description": "Polling interval in seconds when workflows are running"
+        },
+        "ghActionsStatus.pollingIntervalIdle": {
+          "type": "number",
+          "default": 120,
+          "minimum": 30,
+          "description": "Polling interval in seconds when no workflows are running"
+        },
+        "ghActionsStatus.maxRuns": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of workflow runs to display"
+        },
+        "ghActionsStatus.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show workflow status in the status bar"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "build:prod": "node esbuild.js --production",
+    "package": "npm run build:prod && npx @vscode/vsce package",
+    "lint": "npx @biomejs/biome check src/",
+    "lint:fix": "npx @biomejs/biome check --write src/"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

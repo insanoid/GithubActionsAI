@@ -1,0 +1,9 @@
+.vscode/**
+.context/**
+src/**
+node_modules/**
+esbuild.js
+tsconfig.json
+biome.json
+.gitignore
+*.vsix
