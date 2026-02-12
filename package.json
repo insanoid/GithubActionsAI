@@ -13,11 +13,25 @@
   "engines": {
     "vscode": "^1.95.0"
   },
-  "categories": ["Other"],
-  "keywords": ["github", "actions", "ci", "workflow", "status", "ai", "cursor"],
-  "activationEvents": ["onStartupFinished"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "github",
+    "actions",
+    "ci",
+    "workflow",
+    "status",
+    "ai",
+    "cursor"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./dist/extension.js",
-  "extensionDependencies": ["vscode.git"],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
   "contributes": {
     "views": {
       "scm": [
@@ -141,13 +155,15 @@
     "lint:fix": "npx @biomejs/biome check --write src/",
     "release:patch": "npm version patch && git push && git push --tags",
     "release:minor": "npm version minor && git push && git push --tags",
-    "release:major": "npm version major && git push && git push --tags"
+    "release:major": "npm version major && git push && git push --tags",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.0",
     "@types/vscode": "^1.95.0",
     "@vscode/vsce": "^3.0.0",
     "esbuild": "^0.24.0",
+    "husky": "^9.1.7",
     "typescript": "^5.6.0"
   }
 }

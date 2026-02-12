@@ -80,10 +80,7 @@ export class StepNode extends vscode.TreeItem {
 export class MessageNode extends vscode.TreeItem {
 	override contextValue = "message";
 
-	constructor(
-		message: string,
-		command?: vscode.Command,
-	) {
+	constructor(message: string, command?: vscode.Command) {
 		super(message, vscode.TreeItemCollapsibleState.None);
 		if (command) this.command = command;
 	}

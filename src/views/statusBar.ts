@@ -33,10 +33,7 @@ export class StatusBarManager implements vscode.Disposable {
 			this.item.backgroundColor = new vscode.ThemeColor(
 				"statusBarItem.errorBackground",
 			);
-		} else if (
-			latest.status === "in_progress" ||
-			latest.status === "queued"
-		) {
+		} else if (latest.status === "in_progress" || latest.status === "queued") {
 			this.item.backgroundColor = new vscode.ThemeColor(
 				"statusBarItem.warningBackground",
 			);

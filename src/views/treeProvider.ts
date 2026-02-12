@@ -10,11 +10,10 @@ import {
 	WorkflowRunNode,
 } from "./treeNodes.js";
 
-export class WorkflowTreeProvider
-	implements vscode.TreeDataProvider<TreeNode>
-{
-	private readonly _onDidChangeTreeData =
-		new vscode.EventEmitter<TreeNode | undefined>();
+export class WorkflowTreeProvider implements vscode.TreeDataProvider<TreeNode> {
+	private readonly _onDidChangeTreeData = new vscode.EventEmitter<
+		TreeNode | undefined
+	>();
 	readonly onDidChangeTreeData = this._onDidChangeTreeData.event;
 
 	private runs: WorkflowRun[] = [];
@@ -63,9 +62,7 @@ export class WorkflowTreeProvider
 			if (this.runs.length === 0) {
 				const branch = this.gitService.getCurrentBranch();
 				return [
-					new MessageNode(
-						`No workflow runs for ${branch ?? "this branch"}`,
-					),
+					new MessageNode(`No workflow runs for ${branch ?? "this branch"}`),
 				];
 			}
 			return this.runs.map((run) => new WorkflowRunNode(run));
@@ -81,12 +78,9 @@ export class WorkflowTreeProvider
 					element.run.id,
 					isCompleted,
 				);
-				return jobs.map(
-					(job) => new JobNode(job, this.owner, this.repo),
-				);
+				return jobs.map((job) => new JobNode(job, this.owner, this.repo));
 			} catch (err) {
-				const msg =
-					err instanceof Error ? err.message : "Failed to load jobs";
+				const msg = err instanceof Error ? err.message : "Failed to load jobs";
 				return [new MessageNode(msg)];
 			}
 		}
@@ -95,12 +89,7 @@ export class WorkflowTreeProvider
 		if (element instanceof JobNode) {
 			return element.job.steps.map(
 				(step) =>
-					new StepNode(
-						step,
-						element.job.id,
-						element.owner,
-						element.repo,
-					),
+					new StepNode(step, element.job.id, element.owner, element.repo),
 			);
 		}
 

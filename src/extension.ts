@@ -6,9 +6,13 @@ import { GitHubAuth } from "./github/auth.js";
 import { ResponseCache } from "./github/cache.js";
 import { GitHubApiError, GitHubClient } from "./github/client.js";
 import { PollingManager } from "./polling/manager.js";
-import { JobNode, StepNode, WorkflowRunNode } from "./views/treeNodes.js";
-import { LOG_SCHEME, LogDocumentProvider, buildLogUri } from "./views/logViewer.js";
+import {
+	LOG_SCHEME,
+	LogDocumentProvider,
+	buildLogUri,
+} from "./views/logViewer.js";
 import { StatusBarManager } from "./views/statusBar.js";
+import { JobNode, StepNode, WorkflowRunNode } from "./views/treeNodes.js";
 import { WorkflowTreeProvider } from "./views/treeProvider.js";
 
 const OUTPUT_CHANNEL_NAME = "GitHub Actions Status";
@@ -89,10 +93,7 @@ async function setupExtension(
 	const logProvider = new LogDocumentProvider(client);
 
 	context.subscriptions.push(
-		vscode.window.registerTreeDataProvider(
-			"ghActionsWorkflows",
-			treeProvider,
-		),
+		vscode.window.registerTreeDataProvider("ghActionsWorkflows", treeProvider),
 		vscode.workspace.registerTextDocumentContentProvider(
 			LOG_SCHEME,
 			logProvider,
@@ -146,8 +147,7 @@ async function setupExtension(
 				return;
 			}
 
-			const msg =
-				err instanceof Error ? err.message : "Unknown error";
+			const msg = err instanceof Error ? err.message : "Unknown error";
 			output.appendLine(`Refresh error: ${msg}`);
 			treeProvider.showError(msg);
 			statusBar.showError(msg);
@@ -241,14 +241,8 @@ async function setupExtension(
 						viewColumn: vscode.ViewColumn.Beside,
 					});
 				} else if (node instanceof JobNode) {
-					const uri = buildLogUri(
-						owner,
-						repo,
-						node.job.id,
-						node.job.name,
-					);
-					const doc =
-						await vscode.workspace.openTextDocument(uri);
+					const uri = buildLogUri(owner, repo, node.job.id, node.job.name);
+					const doc = await vscode.workspace.openTextDocument(uri);
 					await vscode.window.showTextDocument(doc, {
 						preview: true,
 						viewColumn: vscode.ViewColumn.Beside,
@@ -269,9 +263,7 @@ async function setupExtension(
 					poller.triggerNow();
 				} catch (err) {
 					const msg =
-						err instanceof Error
-							? err.message
-							: "Failed to re-run workflow";
+						err instanceof Error ? err.message : "Failed to re-run workflow";
 					vscode.window.showErrorMessage(msg);
 				}
 			},
@@ -293,11 +285,7 @@ async function setupExtension(
 					);
 					label = `step "${node.step.name}"`;
 				} else if (node instanceof JobNode) {
-					logs = await client.getJobLogs(
-						owner,
-						repo,
-						node.job.id,
-					);
+					logs = await client.getJobLogs(owner, repo, node.job.id);
 					label = `job "${node.job.name}"`;
 				} else {
 					return;
@@ -308,12 +296,9 @@ async function setupExtension(
 						? `...[truncated]...\n${logs.slice(-15_000)}`
 						: logs;
 				try {
-					await vscode.commands.executeCommand(
-						"workbench.action.chat.open",
-						{
-							query: `Analyze this CI failure from ${label}:\n\n\`\`\`\n${truncated}\n\`\`\``,
-						},
-					);
+					await vscode.commands.executeCommand("workbench.action.chat.open", {
+						query: `Analyze this CI failure from ${label}:\n\n\`\`\`\n${truncated}\n\`\`\``,
+					});
 				} catch {
 					await vscode.env.clipboard.writeText(logs);
 					vscode.window.showInformationMessage(
@@ -345,9 +330,7 @@ async function setupExtension(
 							branch,
 							config.maxRuns,
 						);
-						const failedRuns = runs.filter(
-							(r) => r.conclusion === "failure",
-						);
+						const failedRuns = runs.filter((r) => r.conclusion === "failure");
 
 						if (failedRuns.length === 0) {
 							vscode.window.showInformationMessage(
@@ -359,15 +342,8 @@ async function setupExtension(
 						const sections: string[] = [];
 
 						for (const run of failedRuns) {
-							const jobs = await client.getJobs(
-								owner,
-								repo,
-								run.id,
-								true,
-							);
-							const failedJobs = jobs.filter(
-								(j) => j.conclusion === "failure",
-							);
+							const jobs = await client.getJobs(owner, repo, run.id, true);
+							const failedJobs = jobs.filter((j) => j.conclusion === "failure");
 
 							for (const job of failedJobs) {
 								const failedSteps = job.steps.filter(
@@ -375,21 +351,20 @@ async function setupExtension(
 								);
 
 								for (const step of failedSteps) {
-									const stepLogs =
-										await client.getStepLogs(
-											owner,
-											repo,
-											job.id,
-											step.name,
-											step.number,
-										);
+									const stepLogs = await client.getStepLogs(
+										owner,
+										repo,
+										job.id,
+										step.name,
+										step.number,
+									);
 									sections.push(
 										[
-											`═══════════════════════════════════════`,
+											"═══════════════════════════════════════",
 											`Workflow: ${run.name} #${run.run_number}`,
 											`Job:     ${job.name}`,
 											`Step:    ${step.name}`,
-											`═══════════════════════════════════════`,
+											"═══════════════════════════════════════",
 											"",
 											stepLogs,
 										].join("\n"),
@@ -398,18 +373,13 @@ async function setupExtension(
 
 								// If no individual failed steps found, include full job log
 								if (failedSteps.length === 0) {
-									const jobLogs =
-										await client.getJobLogs(
-											owner,
-											repo,
-											job.id,
-										);
+									const jobLogs = await client.getJobLogs(owner, repo, job.id);
 									sections.push(
 										[
-											`═══════════════════════════════════════`,
+											"═══════════════════════════════════════",
 											`Workflow: ${run.name} #${run.run_number}`,
 											`Job:     ${job.name}`,
-											`═══════════════════════════════════════`,
+											"═══════════════════════════════════════",
 											"",
 											jobLogs,
 										].join("\n"),
@@ -419,15 +389,11 @@ async function setupExtension(
 						}
 
 						if (sections.length === 0) {
-							vscode.window.showInformationMessage(
-								"No failed steps found.",
-							);
+							vscode.window.showInformationMessage("No failed steps found.");
 							return;
 						}
 
-						const combined = sections.join(
-							"\n\n",
-						);
+						const combined = sections.join("\n\n");
 						const truncated =
 							combined.length > 30_000
 								? `...[truncated]...\n${combined.slice(-30_000)}`

@@ -81,9 +81,7 @@ export function getStatusDisplay(
 }
 
 export function relativeTime(dateStr: string): string {
-	const seconds = Math.floor(
-		(Date.now() - new Date(dateStr).getTime()) / 1000,
-	);
+	const seconds = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
 	if (seconds < 0) return "just now";
 	if (seconds < 60) return `${seconds}s ago`;
 	const minutes = Math.floor(seconds / 60);
