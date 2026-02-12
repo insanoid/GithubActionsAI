@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="insanoid/cursor-github-actions-status"
+REPO="insanoid/GithubActionsAI"
 TMPDIR="${TMPDIR:-/tmp}"
 VSIX_PATH="$TMPDIR/github-ai-actions.vsix"
 

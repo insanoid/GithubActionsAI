@@ -25,16 +25,16 @@ This extension puts your current branch's CI status front and center, lets you d
 **Latest release** (recommended):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/insanoid/cursor-github-actions-status/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/insanoid/GithubActionsAI/master/install.sh | bash
 ```
 
 **Latest CI build** (bleeding edge, requires GitHub token):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/insanoid/cursor-github-actions-status/master/install.sh | GITHUB_TOKEN=ghp_xxx bash -s ci
+curl -fsSL https://raw.githubusercontent.com/insanoid/GithubActionsAI/master/install.sh | GITHUB_TOKEN=ghp_xxx bash -s ci
 ```
 
-Or manually: download the `.vsix` from [Releases](https://github.com/insanoid/cursor-github-actions-status/releases), then run `cursor --install-extension github-ai-actions-*.vsix`.
+Or manually: download the `.vsix` from [Releases](https://github.com/insanoid/GithubActionsAI/releases), then run `cursor --install-extension github-ai-actions-*.vsix`.
 
 ## Setup
 
