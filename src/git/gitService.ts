@@ -35,8 +35,9 @@ interface Remote {
 
 export class GitService implements vscode.Disposable {
 	private readonly disposables: vscode.Disposable[] = [];
-	private readonly _onDidChangeBranch =
-		new vscode.EventEmitter<string | undefined>();
+	private readonly _onDidChangeBranch = new vscode.EventEmitter<
+		string | undefined
+	>();
 	readonly onDidChangeBranch = this._onDidChangeBranch.event;
 
 	private repo: Repository | undefined;
@@ -44,13 +45,10 @@ export class GitService implements vscode.Disposable {
 	private lastBranch: string | undefined;
 
 	async init(): Promise<boolean> {
-		const gitExt =
-			vscode.extensions.getExtension<GitExtension>("vscode.git");
+		const gitExt = vscode.extensions.getExtension<GitExtension>("vscode.git");
 		if (!gitExt) return false;
 
-		const git = gitExt.isActive
-			? gitExt.exports
-			: await gitExt.activate();
+		const git = gitExt.isActive ? gitExt.exports : await gitExt.activate();
 		const api = git.getAPI(1);
 
 		this.repo = api.repositories[0];

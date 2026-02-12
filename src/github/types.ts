@@ -39,12 +39,7 @@ export interface WorkflowRunsResponse {
 export interface WorkflowStep {
 	name: string;
 	status: "queued" | "in_progress" | "completed";
-	conclusion:
-		| "success"
-		| "failure"
-		| "cancelled"
-		| "skipped"
-		| null;
+	conclusion: "success" | "failure" | "cancelled" | "skipped" | null;
 	number: number;
 	started_at: string | null;
 	completed_at: string | null;

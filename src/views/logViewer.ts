@@ -4,11 +4,8 @@ import type { GitHubClient } from "../github/client.js";
 
 export const LOG_SCHEME = "gh-actions-log";
 
-export class LogDocumentProvider
-	implements vscode.TextDocumentContentProvider
-{
-	private readonly _onDidChange =
-		new vscode.EventEmitter<vscode.Uri>();
+export class LogDocumentProvider implements vscode.TextDocumentContentProvider {
+	private readonly _onDidChange = new vscode.EventEmitter<vscode.Uri>();
 	readonly onDidChange = this._onDidChange.event;
 
 	constructor(private readonly client: GitHubClient) {}

@@ -65,15 +65,11 @@ export class ActionsChatParticipant implements vscode.Disposable {
 
 			const failed = runs.filter((r) => r.conclusion === "failure");
 			if (failed.length === 0) {
-				stream.markdown(
-					`No failed workflow runs on \`${branch}\`.`,
-				);
+				stream.markdown(`No failed workflow runs on \`${branch}\`.`);
 				return {};
 			}
 
-			stream.markdown(
-				`## Failed Workflows on \`${branch}\`\n\n`,
-			);
+			stream.markdown(`## Failed Workflows on \`${branch}\`\n\n`);
 			for (const run of failed) {
 				stream.markdown(
 					`- **${run.name}** #${run.run_number} — [View](${run.html_url})\n`,
@@ -83,8 +79,7 @@ export class ActionsChatParticipant implements vscode.Disposable {
 				"\nUse `/analyze` to get detailed logs from a failed job.",
 			);
 		} catch (err) {
-			const msg =
-				err instanceof Error ? err.message : "Failed to fetch runs";
+			const msg = err instanceof Error ? err.message : "Failed to fetch runs";
 			stream.markdown(`Error: ${msg}`);
 		}
 		return {};
@@ -106,9 +101,7 @@ export class ActionsChatParticipant implements vscode.Disposable {
 
 			const failedRun = runs.find((r) => r.conclusion === "failure");
 			if (!failedRun) {
-				stream.markdown(
-					`No failed workflow runs found on \`${branch}\`.`,
-				);
+				stream.markdown(`No failed workflow runs found on \`${branch}\`.`);
 				return {};
 			}
 
@@ -121,9 +114,7 @@ export class ActionsChatParticipant implements vscode.Disposable {
 			);
 			const failedJob = jobs.find((j) => j.conclusion === "failure");
 			if (!failedJob) {
-				stream.markdown(
-					"No failed jobs found in the most recent failed run.",
-				);
+				stream.markdown("No failed jobs found in the most recent failed run.");
 				return {};
 			}
 
@@ -139,23 +130,18 @@ export class ActionsChatParticipant implements vscode.Disposable {
 				logs = `...[truncated, showing last ${Math.round(MAX_LOG_CONTEXT / 1000)}KB]...\n${logs.slice(-MAX_LOG_CONTEXT)}`;
 			}
 
-			stream.markdown(
-				`## Failed Job: ${failedJob.name}\n\n`,
-			);
+			stream.markdown(`## Failed Job: ${failedJob.name}\n\n`);
 			stream.markdown(
 				`**Workflow:** ${failedRun.name} #${failedRun.run_number}  \n`,
 			);
-			stream.markdown(
-				`**Run:** [View on GitHub](${failedRun.html_url})\n\n`,
-			);
+			stream.markdown(`**Run:** [View on GitHub](${failedRun.html_url})\n\n`);
 			stream.markdown("### Logs\n\n");
 			stream.markdown(`\`\`\`\n${logs}\n\`\`\`\n\n`);
 			stream.markdown(
 				"Please analyze the above CI logs and suggest a fix for the failure.",
 			);
 		} catch (err) {
-			const msg =
-				err instanceof Error ? err.message : "Failed to analyze";
+			const msg = err instanceof Error ? err.message : "Failed to analyze";
 			stream.markdown(`Error: ${msg}`);
 		}
 		return {};
