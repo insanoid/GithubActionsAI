@@ -1,4 +1,4 @@
-# GitHub Actions with AI
+# GitHub Actions with AI (VSCode / Cursor Extension)
 
 See your CI results without leaving the editor. Send failures straight to AI. Built for Cursor (and VS Code).
 
@@ -54,17 +54,11 @@ This extension puts your current branch's CI status front and center, lets you d
 npm install
 npm run watch
 # F5 to launch Extension Development Host
+# Install on VSCode/Cursor
+npm run package
+cursor --install-extension file.vsix
 ```
 
 ```bash
 npm run package  # build .vsix
 ```
-
-## Release
-
-```bash
-npm run release:patch  # 0.1.0 → 0.1.1
-npm run release:minor  # 0.1.0 → 0.2.0
-```
-
-Pushing a `v*` tag triggers the release workflow which builds a `.vsix` and creates a GitHub Release.
