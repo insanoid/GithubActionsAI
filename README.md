@@ -20,6 +20,22 @@ This extension puts your current branch's CI status front and center, lets you d
 - **Smart polling** -- polls every 30s while CI runs, every 2min when idle, pauses when the window is unfocused
 - **Branch-aware** -- automatically refreshes when you switch branches
 
+## Install
+
+**Latest release** (recommended):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/insanoid/GithubActionsAI/master/install.sh | bash
+```
+
+**Latest CI build** (bleeding edge, requires GitHub token):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/insanoid/GithubActionsAI/master/install.sh | GITHUB_TOKEN=ghp_xxx bash -s ci
+```
+
+Or manually: download the `.vsix` from [Releases](https://github.com/insanoid/GithubActionsAI/releases), then run `cursor --install-extension github-ai-actions-*.vsix`.
+
 ## Setup
 
 1. Open a project that has a GitHub remote
@@ -54,11 +70,18 @@ This extension puts your current branch's CI status front and center, lets you d
 npm install
 npm run watch
 # F5 to launch Extension Development Host
-# Install on VSCode/Cursor
-npm run package
-cursor --install-extension file.vsix
 ```
 
 ```bash
 npm run package  # build .vsix
+cursor --install-extension *.vsix
 ```
+
+## Release
+
+```bash
+npm run release:patch  # 0.1.0 → 0.1.1
+npm run release:minor  # 0.1.0 → 0.2.0
+```
+
+Pushing a `v*` tag triggers the release workflow which builds a `.vsix` and creates a GitHub Release.
